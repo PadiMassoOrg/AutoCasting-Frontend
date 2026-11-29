@@ -1,22 +1,23 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import type { SliceResponse } from '../../../shared/types/sliceResponse.types';
-import { EVENTS_CATALOG_CACHE_KEY, getEvents } from '../services/eventsService';
-import type { EventCardResponse, EventFiltersQS } from '../types/events.types';
+import { EVENTS_CATALOG_CACHE_KEY, MY_EVENTS_CACHE_KEY, getEvents } from '../services/eventsService';
+import type { EventCardResponse, EventFiltersQS, EventsViewMode } from '../types/events.types';
 import { eventsFiltersKey, normalizeEventFilters } from '../utils/eventsFilterKey';
 
 type UseEventsInfiniteArgs = {
+  mode: EventsViewMode;
   pageSize: number;
   filters: EventFiltersQS;
   enabled?: boolean;
 };
 
-export function useEventsInfinite({ pageSize, filters, enabled = true }: UseEventsInfiniteArgs) {
+export function useEventsInfinite({ mode, pageSize, filters, enabled = true }: UseEventsInfiniteArgs) {
   const normalized = normalizeEventFilters(filters);
   const filtersKey = eventsFiltersKey(normalized);
 
   return useInfiniteQuery<SliceResponse<EventCardResponse>>({
-    queryKey: [...EVENTS_CATALOG_CACHE_KEY, pageSize, filtersKey],
-    queryFn: ({ pageParam = 0, signal }) => getEvents(pageParam as number, pageSize, normalized, { signal }),
+    queryKey: [...(mode === 'mine' ? MY_EVENTS_CACHE_KEY : EVENTS_CATALOG_CACHE_KEY), pageSize, filtersKey],
+    queryFn: ({ pageParam = 0, signal }) => getEvents(mode, pageParam as number, pageSize, normalized, { signal }),
     initialPageParam: 0,
     getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.page + 1 : undefined),
     enabled,
@@ -28,5 +29,8 @@ export function useEventsInfinite({ pageSize, filters, enabled = true }: UseEven
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
     retry: 1,
+    // Switching mode or filters keeps the current cards on screen until the new list arrives, instead of
+    // emptying the grid into skeletons (the page collapses and flashes).
+    placeholderData: (previousData) => previousData,
   });
 }

@@ -1093,7 +1093,19 @@
   },
   "events": {
     "page": {
-      "title": "Eventos"
+      "title": "Eventos",
+      "publish": "Publicar Evento",
+      "publish_auth_required": "Iniciá sesión o creá tu cuenta para publicar tu evento. Cualquier usuario puede hacerlo, sin importar su perfil.",
+      "mine_empty": "Todavía no publicaste eventos.",
+      "view": {
+        "label": "Vista de eventos",
+        "catalog": "Cartelera",
+        "mine": "Mis Eventos"
+      }
+    },
+    "create": {
+      "title": "Publicar Evento",
+      "coming_soon": "Próximamente vas a poder publicar tu evento desde acá."
     },
     "filter": {
       "dates": "Fechas",

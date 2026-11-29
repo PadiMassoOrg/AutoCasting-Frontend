@@ -8,7 +8,7 @@ import { getDashboardRouteForActiveMode, ROUTES } from '../../../shared/lib/rout
 import { useMeData } from '../../auth/hooks/useMeData';
 import type { ActiveMode } from '../../auth/types/auth.types';
 import CastingApplicationTalentModeModal from '../../public-casting/components/Form/CastingApplicationTalentModeModal';
-import CastingApplicationAuthWarningModal from '../../public-casting/components/Form/CastingApplicationAuthWarningModal';
+import { AuthRequiredModal } from '../../../shared/components/AuthRequiredModal';
 import CastingApplicationConfirmationModal from '../../public-casting/components/Form/CastingApplicationConfirmationModal';
 import CastingApplicationProfileCompletionModal from '../../public-casting/components/Form/CastingApplicationProfileCompletionModal';
 import CastingApplicationRequirementsModal from '../../public-casting/components/Form/CastingApplicationRequirementsModal';
@@ -85,7 +85,8 @@ export default function CastingCatalogDetailsApplyAction({ data }: Props) {
 
   const openAuthWarningModal = () => {
     openModal(
-      <CastingApplicationAuthWarningModal
+      <AuthRequiredModal
+        message={t('application.cta_auth_warning')}
         onLogin={() => {
           closeModal();
           navigate(ROUTES.AUTH);

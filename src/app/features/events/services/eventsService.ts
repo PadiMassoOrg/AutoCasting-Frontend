@@ -1,13 +1,20 @@
 import api from '../../../shared/lib/axios';
 import { API_ROUTES } from '../../../shared/lib/routes';
 import type { SliceResponse } from '../../../shared/types/sliceResponse.types';
-import type { EventCardResponse, EventDetailsResponse, EventFiltersQS } from '../types/events.types';
+import type { EventCardResponse, EventDetailsResponse, EventFiltersQS, EventsViewMode } from '../types/events.types';
 import { normalizeEventFilters } from '../utils/eventsFilterKey';
 
 export const EVENTS_CATALOG_CACHE_KEY = ['cache-events-catalog', 'v1'] as const;
+export const MY_EVENTS_CACHE_KEY = ['cache-my-events', 'v1'] as const;
 export const EVENT_DETAILS_CACHE_KEY = ['cache-event-details', 'v1'] as const;
 
+const EVENTS_LIST_ROUTE: Record<EventsViewMode, string> = {
+  catalog: API_ROUTES.EVENTS,
+  mine: API_ROUTES.MY_EVENTS,
+};
+
 export const getEvents = async (
+  mode: EventsViewMode,
   page: number,
   size: number,
   filters?: EventFiltersQS,
@@ -15,7 +22,7 @@ export const getEvents = async (
 ): Promise<SliceResponse<EventCardResponse>> => {
   const qs = buildEventsQuery(page, size, filters);
 
-  const response = await api.get(`${API_ROUTES.EVENTS}?${qs.toString()}`, {
+  const response = await api.get(`${EVENTS_LIST_ROUTE[mode]}?${qs.toString()}`, {
     signal: opts?.signal,
     headers: { 'Cache-Control': 'no-store' },
   });

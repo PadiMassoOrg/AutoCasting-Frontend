@@ -13,6 +13,7 @@ import { LanguageProvider } from './app/context/LanguageContext';
 import { ModalProvider } from './app/context/ModalContext';
 import { ToastProvider } from './app/context/ToastContext';
 import { UserModeProvider } from './app/context/UserModeContext';
+import { MY_EVENTS_CACHE_KEY } from './app/features/events/services/eventsService';
 import { PUBLIC_PROPOSAL_CACHE_KEY } from './app/features/proposals/services/proposalsService';
 import { AppRoutes } from './app/routes';
 import { QUERY_CACHE_PERSIST_KEY, queryClient } from './app/shared/lib/queryClient';
@@ -45,6 +46,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             if (q?.promise) return false;
 
             if (query.queryKey[0] === PUBLIC_PROPOSAL_CACHE_KEY[0]) return false;
+            // The logged user's own events never go to disk: the next user of this browser must not see them.
+            if (query.queryKey[0] === MY_EVENTS_CACHE_KEY[0]) return false;
 
             // 2) Persistir solo success + idle (sin background refetch)
             return query.state.status === 'success' && query.state.fetchStatus === 'idle';

@@ -50,19 +50,6 @@ export function EventsFilterBar({
 
       <Separator className="opacity-20 my-3" />
 
-      <div className="mb-4">
-        <h2 className="text-sm font-semibold mb-2">{t('events.filter.type')}</h2>
-        <MultiSelectDropdown
-          {...multiSelectLabels}
-          options={eventTypeOptions ?? []}
-          getId={(option) => option.id}
-          getLabel={(option) => t(option.stringCode)}
-          selected={value.eventTypeId ?? []}
-          onChange={(next) => onChange({ ...value, eventTypeId: next.length ? next : undefined })}
-          maxPanelHeight="16rem"
-        />
-      </div>
-
       <RangeCalendar
         selectionMode="range"
         label={t('events.filter.dates')}
@@ -80,6 +67,19 @@ export function EventsFilterBar({
         displayMode="inline"
         placeholder={t('general.placeholder.select')}
       />
+
+      <div className="mt-4">
+        <h2 className="text-sm font-semibold mb-2">{t('events.filter.type')}</h2>
+        <MultiSelectDropdown
+          {...multiSelectLabels}
+          options={eventTypeOptions ?? []}
+          getId={(option) => option.id}
+          getLabel={(option) => t(option.stringCode)}
+          selected={value.eventTypeId ?? []}
+          onChange={(next) => onChange({ ...value, eventTypeId: next.length ? next : undefined })}
+          maxPanelHeight="16rem"
+        />
+      </div>
     </aside>
   );
 }

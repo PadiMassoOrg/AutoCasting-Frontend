@@ -84,6 +84,7 @@ export const API_ROUTES = {
   CASTINGS_DATABASE: '/castings-database',
   // Events
   EVENTS: '/events',
+  MY_EVENTS: '/events/mine',
   // Casting
   CASTING: '/casting',
   // Application

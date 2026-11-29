@@ -27,6 +27,9 @@ export type EventDetailsResponse = {
   description: string | null;
 };
 
+// Catalog lists every public event; mine lists only the events the logged user created.
+export type EventsViewMode = 'catalog' | 'mine';
+
 export type EventFiltersQS = {
   dateFrom?: string;
   dateTo?: string;
