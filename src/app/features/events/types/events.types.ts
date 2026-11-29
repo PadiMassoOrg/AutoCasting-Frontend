@@ -4,6 +4,7 @@ export type EventCardResponse = {
   id: string;
   slug: string;
   name: string;
+  eventType: SiteMetadataObject;
   startDate: string;
   endDate: string;
   datesInfo: string | null;
@@ -15,6 +16,7 @@ export type EventDetailsResponse = {
   id: string;
   slug: string;
   name: string;
+  eventType: SiteMetadataObject;
   entryAccess: SiteMetadataObject;
   ticketUrl: string | null;
   startDate: string;
@@ -28,4 +30,5 @@ export type EventDetailsResponse = {
 export type EventFiltersQS = {
   dateFrom?: string;
   dateTo?: string;
+  eventTypeId?: string[];
 };

@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { EventCardResponse } from '../types/events.types';
 import EventCard from './EventCard';
 
+vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+
 vi.mock('autocasting-ui-library-padimasso', () => ({
   Icon: () => null,
   SectionCard: ({
@@ -20,6 +22,7 @@ vi.mock('autocasting-ui-library-padimasso', () => ({
     </section>
   ),
   Separator: () => null,
+  TagChip: ({ label }: { label: string }) => <span>{label}</span>,
   ThumbnailImage: ({ src, alt }: { src?: string | null; alt?: string }) => <img src={src ?? undefined} alt={alt} />,
 }));
 
@@ -27,6 +30,7 @@ const item = (overrides: Partial<EventCardResponse> = {}): EventCardResponse => 
   id: 'event-1',
   slug: 'E-1A2B3C4D',
   name: 'Muestra de teatro',
+  eventType: { id: 'et-theatre', stringCode: 'sitemetadata.event_type.theatre' },
   startDate: '2026-10-12',
   endDate: '2026-10-14',
   datesInfo: 'Lun-Mar 20:30hs',
@@ -41,6 +45,12 @@ describe('EventCard', () => {
 
     expect(container.textContent).toContain('Muestra de teatro');
     expect(container.textContent).toContain('Lun-Mar 20:30hs');
+  });
+
+  it('shows the event type', () => {
+    const { container } = render(<EventCard item={item()} onSelect={vi.fn()} />);
+
+    expect(container.textContent).toContain('sitemetadata.event_type.theatre');
   });
 
   it('shows start and end dates', () => {

@@ -29,6 +29,7 @@ export type SiteMetadataResponse = {
   castingApplicationStatusOptions: SiteMetadataObject[];
   proposalTypeOptions: SiteMetadataObject[];
   entryAccessOptions: SiteMetadataObject[];
+  eventTypeOptions: SiteMetadataObject[];
 };
 
 export type SiteMetadataVersion = {

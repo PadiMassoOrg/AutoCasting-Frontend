@@ -37,3 +37,18 @@ describe('countActiveEventFilters', () => {
     expect(countActiveEventFilters({ dateFrom: '2026-10-12', dateTo: '2026-10-20' })).toBe(1);
   });
 });
+
+describe('event type filter', () => {
+  it('drops an empty type selection', () => {
+    expect(normalizeEventFilters({ eventTypeId: [] }).eventTypeId).toBeUndefined();
+  });
+
+  it('is order-insensitive for the cache key', () => {
+    expect(eventsFiltersKey({ eventTypeId: ['b', 'a'] })).toBe(eventsFiltersKey({ eventTypeId: ['a', 'b'] }));
+  });
+
+  it('counts the type selection as one active filter', () => {
+    expect(countActiveEventFilters({ eventTypeId: ['a', 'b'] })).toBe(1);
+    expect(countActiveEventFilters({ dateFrom: '2026-10-12', eventTypeId: ['a'] })).toBe(2);
+  });
+});

@@ -1,4 +1,12 @@
-import { Button, ButtonRow, DetailsView, Icon, ThumbnailImage, showToast } from 'autocasting-ui-library-padimasso';
+import {
+  Button,
+  ButtonRow,
+  DetailsView,
+  Icon,
+  TagChip,
+  ThumbnailImage,
+  showToast,
+} from 'autocasting-ui-library-padimasso';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDetailsLoadError } from '../../../shared/hooks/useDetailsLoadError';
@@ -84,6 +92,11 @@ export default function EventDetailsView({ open, onClose, slug }: Props) {
           </div>
 
           <div className="flex flex-col divide-y divide-(--color-secondary-outline)">
+            <div className="flex items-center justify-between gap-6 py-6">
+              <h3 className="text-base font-semibold">{t('events.details.type')}</h3>
+              <TagChip label={t(event.eventType.stringCode)} />
+            </div>
+
             <div className="flex items-start justify-between gap-6 py-6">
               <h3 className="text-base font-semibold">{t('events.details.dates')}</h3>
               <p className="text-sm text-right">{`${formatLocalDate(event.startDate, 'dayMonth')} - ${formatLocalDate(event.endDate, 'dayMonth')}`}</p>

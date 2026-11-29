@@ -36,9 +36,10 @@ function buildEventsQuery(page: number, size: number, filters?: EventFiltersQS) 
   qs.set('size', String(size));
   if (!filters) return qs;
 
-  const { dateFrom, dateTo } = normalizeEventFilters(filters);
+  const { dateFrom, dateTo, eventTypeId } = normalizeEventFilters(filters);
   if (dateFrom) qs.set('dateFrom', dateFrom);
   if (dateTo) qs.set('dateTo', dateTo);
+  eventTypeId?.forEach((id) => qs.append('eventTypeId', id));
 
   return qs;
 }

@@ -1,4 +1,5 @@
-import { Icon, SectionCard, Separator, ThumbnailImage } from 'autocasting-ui-library-padimasso';
+import { Icon, SectionCard, Separator, TagChip, ThumbnailImage } from 'autocasting-ui-library-padimasso';
+import { useTranslation } from 'react-i18next';
 import { toThumbnailUrl } from '../../../shared/lib/thumbnail';
 import { formatLocalDate } from '../../../shared/utils/formatUtils';
 import type { EventCardResponse } from '../types/events.types';
@@ -9,7 +10,8 @@ type Props = {
 };
 
 export default function EventCard({ item, onSelect }: Props) {
-  const { name, startDate, endDate, datesInfo, location, imageUrl } = item;
+  const { t } = useTranslation();
+  const { name, eventType, startDate, endDate, datesInfo, location, imageUrl } = item;
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -27,7 +29,7 @@ export default function EventCard({ item, onSelect }: Props) {
       tabIndex={0}
     >
       <div className="w-full flex flex-col p-4">
-        <div className="aspect-[77/40] w-full overflow-hidden rounded-xl">
+        <div className="relative aspect-[77/40] w-full overflow-hidden rounded-xl">
           <ThumbnailImage
             src={imageUrl}
             thumbnailSrc={toThumbnailUrl(imageUrl)}
@@ -38,6 +40,7 @@ export default function EventCard({ item, onSelect }: Props) {
             height={332}
             className="h-full w-full object-cover"
           />
+          <TagChip label={t(eventType.stringCode)} className="absolute top-3 right-3" />
         </div>
 
         <h2 className="mt-2 text-lg font-semibold break-words">{name}</h2>

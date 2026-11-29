@@ -628,6 +628,19 @@
       "free": "Gratis",
       "pay_at_door": "Pago en puerta",
       "online": "Pago online"
+    },
+    "event_type": {
+      "theatre": "Teatro",
+      "music": "Música",
+      "comedy": "Comedia",
+      "dance": "Danza",
+      "film": "Cine y audiovisual",
+      "musical": "Teatro musical",
+      "art": "Arte y exposiciones",
+      "workshop": "Talleres y formación",
+      "cultural": "Eventos culturales",
+      "circus": "Circo y performance",
+      "other": "Otros"
     }
   },
   "error_page": {
@@ -1083,9 +1096,11 @@
       "title": "Eventos"
     },
     "filter": {
-      "dates": "Fechas"
+      "dates": "Fechas",
+      "type": "Tipo de evento"
     },
     "details": {
+      "type": "Tipo de evento",
       "dates": "Fechas",
       "schedule": "Días y horarios",
       "location": "Ubicación",

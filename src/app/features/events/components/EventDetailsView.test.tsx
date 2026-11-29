@@ -31,6 +31,7 @@ vi.mock('autocasting-ui-library-padimasso', () => ({
         <footer>{bottomBar}</footer>
       </div>
     ) : null,
+  TagChip: ({ label }: { label: string }) => <span>{label}</span>,
   ThumbnailImage: ({ src, alt }: { src?: string | null; alt?: string }) => <img src={src ?? undefined} alt={alt} />,
 }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
@@ -54,6 +55,7 @@ const event = (overrides: Partial<EventDetailsResponse> = {}): EventDetailsRespo
   id: 'event-1',
   slug: 'E-1A2B3C4D',
   name: 'La Casa de Bernarda Alba',
+  eventType: { id: 'et-theatre', stringCode: 'sitemetadata.event_type.theatre' },
   entryAccess: FREE,
   ticketUrl: null,
   startDate: '2026-10-12',
@@ -93,6 +95,15 @@ describe('EventDetailsView', () => {
     renderWith(event());
 
     expect(mockUseEventDetails).toHaveBeenCalledWith('E-1A2B3C4D');
+  });
+
+  it('shows the event type before the dates', () => {
+    const { container } = renderWith(event());
+
+    const text = container.textContent ?? '';
+    expect(text).toContain('events.details.type');
+    expect(text).toContain('sitemetadata.event_type.theatre');
+    expect(text.indexOf('sitemetadata.event_type.theatre')).toBeLessThan(text.indexOf('events.details.dates'));
   });
 
   it('shows the event data', () => {

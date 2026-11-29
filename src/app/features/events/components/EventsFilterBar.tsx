@@ -1,7 +1,15 @@
-import { RangeCalendar, Separator, parseLocalISODate, toLocalISO } from 'autocasting-ui-library-padimasso';
+import {
+  MultiSelectDropdown,
+  RangeCalendar,
+  Separator,
+  parseLocalISODate,
+  toLocalISO,
+} from 'autocasting-ui-library-padimasso';
 import { useEffect, useState } from 'react';
 import type { DateRange } from 'react-day-picker';
 import { useTranslation } from 'react-i18next';
+import { useMultiSelectLabels } from '../../../shared/hooks/useMultiSelectLabels';
+import { useCachedSiteMetadataSlice } from '../../sitemetadata/hooks/useCachedSiteMetadata';
 import type { EventFiltersQS } from '../types/events.types';
 
 export function EventsFilterBar({
@@ -15,6 +23,8 @@ export function EventsFilterBar({
 }) {
   const { t, i18n } = useTranslation();
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
+  const multiSelectLabels = useMultiSelectLabels();
+  const eventTypeOptions = useCachedSiteMetadataSlice('eventTypeOptions');
 
   useEffect(() => {
     const from = parseLocalISODate(value.dateFrom);
@@ -39,6 +49,19 @@ export function EventsFilterBar({
       </header>
 
       <Separator className="opacity-20 my-3" />
+
+      <div className="mb-4">
+        <h2 className="text-sm font-semibold mb-2">{t('events.filter.type')}</h2>
+        <MultiSelectDropdown
+          {...multiSelectLabels}
+          options={eventTypeOptions ?? []}
+          getId={(option) => option.id}
+          getLabel={(option) => t(option.stringCode)}
+          selected={value.eventTypeId ?? []}
+          onChange={(next) => onChange({ ...value, eventTypeId: next.length ? next : undefined })}
+          maxPanelHeight="16rem"
+        />
+      </div>
 
       <RangeCalendar
         selectionMode="range"
