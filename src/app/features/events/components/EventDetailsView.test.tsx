@@ -50,6 +50,7 @@ vi.mock('../hooks/useEventDetails', () => ({ useEventDetails: (slug?: string | n
 const FREE = { id: 'ea-free', stringCode: 'sitemetadata.entry_access.free' };
 const PAY_AT_DOOR = { id: 'ea-door', stringCode: 'sitemetadata.entry_access.pay_at_door' };
 const ONLINE = { id: 'ea-online', stringCode: 'sitemetadata.entry_access.online' };
+const FREE_WITH_RESERVATION = { id: 'ea-reservation', stringCode: 'sitemetadata.entry_access.free_with_reservation' };
 
 const event = (overrides: Partial<EventDetailsResponse> = {}): EventDetailsResponse => ({
   id: 'event-1',
@@ -58,6 +59,7 @@ const event = (overrides: Partial<EventDetailsResponse> = {}): EventDetailsRespo
   eventType: { id: 'et-theatre', stringCode: 'sitemetadata.event_type.theatre' },
   entryAccess: FREE,
   ticketUrl: null,
+  reservationPhone: null,
   startDate: '2026-10-12',
   endDate: '2026-10-14',
   datesInfo: 'Lunes y Martes 20:30hs',
@@ -137,7 +139,30 @@ describe('EventDetailsView', () => {
     expect(link?.getAttribute('target')).toBe('_blank');
     expect(link?.getAttribute('rel')).toContain('noopener');
     expect(link?.textContent).toBe('events.details.buy_ticket');
-    expect(container.querySelector('footer button')).toBeNull();
+    expect(container.querySelector('footer button[aria-label="web"]')).toBeTruthy();
+    expect(container.querySelector('footer button:disabled')).toBeNull();
+  });
+
+  it('opens WhatsApp in a new tab when the reservation is by phone', () => {
+    const { container } = renderWith(event({ entryAccess: ONLINE, reservationPhone: '+54 11 5555 0101' }));
+    const link = container.querySelector('footer a');
+
+    expect(link?.getAttribute('href')).toBe('https://wa.me/541155550101');
+    expect(link?.getAttribute('target')).toBe('_blank');
+    expect(link?.textContent).toBe('events.details.buy_ticket');
+    expect(container.querySelector('footer button[aria-label="whatsapp"]')).toBeTruthy();
+  });
+
+  it('links to the reservation page for free access with reservation', () => {
+    const { container } = renderWith(
+      event({ entryAccess: FREE_WITH_RESERVATION, ticketUrl: 'https://reserva.example.com' })
+    );
+    const link = container.querySelector('footer a');
+
+    expect(link?.getAttribute('href')).toBe('https://reserva.example.com');
+    expect(link?.textContent).toBe('events.details.reserve');
+    expect(container.querySelector('footer button[aria-label="web"]')).toBeTruthy();
+    expect(container.querySelector('footer button[aria-label="whatsapp"]')).toBeNull();
   });
 
   it('shows a disabled button for PAY_AT_DOOR access', () => {

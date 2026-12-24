@@ -626,6 +626,7 @@
     },
     "entry_access": {
       "free": "Gratis",
+      "free_with_reservation": "Gratis con reserva",
       "pay_at_door": "Pago en puerta",
       "online": "Pago online"
     },
@@ -1117,7 +1118,8 @@
       "schedule": "Días y horarios",
       "location": "Ubicación",
       "description": "Descripción",
-      "buy_ticket": "Comprar Entrada"
+      "buy_ticket": "Comprar Entrada",
+      "reserve": "Reservar"
     },
     "unavailable": "Este evento ya no está disponible: puede haber sido eliminado u ocultado."
   },

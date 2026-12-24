@@ -19,6 +19,7 @@ export type EventDetailsResponse = {
   eventType: SiteMetadataObject;
   entryAccess: SiteMetadataObject;
   ticketUrl: string | null;
+  reservationPhone: string | null;
   startDate: string;
   endDate: string;
   datesInfo: string | null;

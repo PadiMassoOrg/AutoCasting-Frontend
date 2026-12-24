@@ -31,6 +31,7 @@ export const PROJECT_TYPE_MUSIC_VIDEO = 'sitemetadata.project_type.music_video' 
 export const PROJECT_TYPE_OTHER = 'sitemetadata.project_type.other' as const;
 
 // Entry Access (events)
+export const ENTRY_ACCESS_FREE_WITH_RESERVATION = 'sitemetadata.entry_access.free_with_reservation' as const;
 export const ENTRY_ACCESS_ONLINE = 'sitemetadata.entry_access.online' as const;
 
 // Gender

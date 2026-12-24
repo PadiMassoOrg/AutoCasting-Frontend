@@ -11,10 +11,10 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDetailsLoadError } from '../../../shared/hooks/useDetailsLoadError';
 import { ROUTES } from '../../../shared/lib/routes';
-import { formatLocalDate, normalizeExternalUrl } from '../../../shared/utils/formatUtils';
+import { formatLocalDate } from '../../../shared/utils/formatUtils';
 import { shareUrl } from '../../../shared/utils/shareUtils';
-import { ENTRY_ACCESS_ONLINE } from '../../sitemetadata/utils/siteMetadataUtils';
 import { useEventDetails } from '../hooks/useEventDetails';
+import { eventReservationAction } from '../utils/eventReservationAction';
 
 type Props = {
   open: boolean;
@@ -40,10 +40,9 @@ export default function EventDetailsView({ open, onClose, slug }: Props) {
 
   if (!open || hasLoadError) return null;
 
-  const isOnline = event?.entryAccess.stringCode === ENTRY_ACCESS_ONLINE;
-  const ticketUrl = isOnline ? normalizeExternalUrl(event?.ticketUrl) : null;
-  // Only ONLINE has a ticket page to open; any other entry access is shown as a disabled button with its own label.
-  const buttonLabel = event ? (isOnline ? t('events.details.buy_ticket') : t(event.entryAccess.stringCode)) : '';
+  // Access with a reservation contact opens its web link or WhatsApp; any other access is a disabled button with its own label.
+  const reservation = event ? eventReservationAction(event) : null;
+  const buttonLabel = event ? t(reservation?.labelKey ?? event.entryAccess.stringCode) : '';
 
   const handleShare = async () => {
     await shareUrl({
@@ -54,9 +53,10 @@ export default function EventDetailsView({ open, onClose, slug }: Props) {
   };
 
   const bottomBar = event ? (
-    ticketUrl ? (
-      <Button asChild variant="primary" className="w-full">
-        <a href={ticketUrl} target="_blank" rel="noopener noreferrer">
+    reservation?.href ? (
+      <Button asChild variant="primary" className="w-full flex flex-row gap-2 items-center">
+        <a href={reservation.href} target="_blank" rel="noopener noreferrer">
+          <Icon name={reservation.icon} className="brightness-0 invert" />
           {buttonLabel}
         </a>
       </Button>
