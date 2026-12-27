@@ -3,14 +3,26 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useModal } from '../../../context/ModalContext';
+import { useToast } from '../../../context/ToastContext';
 import { AuthRequiredModal } from '../../../shared/components/AuthRequiredModal';
 import { FetchErrorState } from '../../../shared/components/FetchErrorState';
 import FilterToggleButton from '../../../shared/components/FilterToggleButton/FilterToggleButton';
 import { LoadMoreSentinel } from '../../../shared/components/LoadMoreSentinel';
+import { useBackendErrorToast } from '../../../shared/hooks/useBackendErrorToast';
 import { usePreservedScroll } from '../../../shared/hooks/usePreservedScroll';
 import { ROUTES } from '../../../shared/lib/routes';
+import { handleBackendActionError, isBackendNotFoundError } from '../../../shared/utils/backendErrorHandling';
+import { unavailableToast } from '../../../shared/utils/unavailableToast';
 import { useAuthToken } from '../../auth/hooks/useAuthToken';
-import { EventCard, EventDetailsView, EventFormView, EventsFiltersDrawer, EventsViewSwitcher } from '../components';
+import {
+  EventCard,
+  EventDeleteModal,
+  EventDetailsView,
+  EventFormView,
+  EventsFiltersDrawer,
+  EventsViewSwitcher,
+} from '../components';
+import { useDeleteEventMutation } from '../hooks/useDeleteEventMutation';
 import { useEventDetailsRoute } from '../hooks/useEventDetailsRoute';
 import { useEventsInfinite } from '../hooks/useEventsInfinite';
 import type { EventCardResponse, EventFiltersQS, EventsViewMode } from '../types/events.types';
@@ -60,6 +72,31 @@ export default function EventsPage() {
 
   const navigate = useNavigate();
   const { openModal, closeModal } = useModal();
+  const { showToast } = useToast();
+  const showErrorToast = useBackendErrorToast();
+  const { mutateAsync: deleteEvent } = useDeleteEventMutation();
+
+  const handleDeleteEvent = (item: EventCardResponse) => {
+    setFiltersOpen(false);
+    openModal(
+      <EventDeleteModal
+        eventName={item.name}
+        onCancel={closeModal}
+        onConfirm={async () => {
+          try {
+            await deleteEvent({ id: item.id });
+            showToast({ title: t('general.success'), description: t('events.delete.deleted'), type: 'success' });
+          } catch (error) {
+            if (isBackendNotFoundError(error)) showToast(unavailableToast(t, 'events.unavailable'));
+            else handleBackendActionError({ error, t, showToast: showErrorToast });
+          }
+          closeModal();
+        }}
+      />,
+      t('events.delete.title'),
+      'sm'
+    );
+  };
 
   // Always visible: logged out, it invites the visitor to log in or sign up to publish.
   const handlePublish = () => {
@@ -165,6 +202,7 @@ export default function EventsPage() {
                       item={item}
                       onSelect={viewMode === 'mine' ? handleEditEvent : handleSelectEvent}
                       onEdit={viewMode === 'mine' ? handleEditEvent : undefined}
+                      onDelete={viewMode === 'mine' ? handleDeleteEvent : undefined}
                     />
                   ))}
                 </article>

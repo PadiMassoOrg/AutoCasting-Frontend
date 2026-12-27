@@ -57,6 +57,23 @@ describe('EventCard', () => {
     expect(onSelect).not.toHaveBeenCalled();
   });
 
+  it('deletes the event without opening it', () => {
+    const onSelect = vi.fn();
+    const onDelete = vi.fn();
+    const { container } = render(<EventCard item={item()} onSelect={onSelect} onEdit={vi.fn()} onDelete={onDelete} />);
+
+    fireEvent.click(container.querySelector('button[aria-label="buttons.delete"]') as HTMLButtonElement);
+
+    expect(onDelete).toHaveBeenCalledWith(expect.objectContaining({ id: 'event-1' }));
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it('has no delete button outside My events', () => {
+    const { container } = render(<EventCard item={item()} onSelect={vi.fn()} />);
+
+    expect(container.querySelector('button[aria-label="buttons.delete"]')).toBeNull();
+  });
+
   it('shows name and dates info', () => {
     const { container } = render(<EventCard item={item()} onSelect={vi.fn()} />);
 

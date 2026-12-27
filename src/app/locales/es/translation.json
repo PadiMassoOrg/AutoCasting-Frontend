@@ -1144,6 +1144,10 @@
       "created": "Tu evento ya está publicado.",
       "updated": "Guardamos los cambios de tu evento."
     },
+    "delete": {
+      "title": "Borrar evento",
+      "deleted": "Tu evento fue eliminado."
+    },
     "filter": {
       "dates": "Fechas",
       "type": "Tipo de evento"

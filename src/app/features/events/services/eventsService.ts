@@ -51,6 +51,10 @@ export const updateEvent = async (id: string, request: EventUpsertRequest): Prom
   return response.data;
 };
 
+export const deleteEvent = async (id: string): Promise<void> => {
+  await api.delete(`${API_ROUTES.EVENTS}/${encodeURIComponent(id)}`);
+};
+
 // ============ internals ============
 
 function buildEventsQuery(page: number, size: number, filters?: EventFiltersQS) {
