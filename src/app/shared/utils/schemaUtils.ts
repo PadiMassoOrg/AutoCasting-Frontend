@@ -2,6 +2,9 @@ export const UUID_RX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]
 
 // Texto libre (nombres comerciales, artísticos, proyectos, instituciones): se acepta cualquier carácter
 // imprimible, incluidos signos como ":" o "!". Solo se rechazan caracteres de control.
+// Same rule as the Backend's ValidationPatterns.PHONE.
+export const PHONE_RX = /^\+?[0-9 ()-]{6,30}$/;
+
 export const NAME_RX = /^[^\p{Cc}]+$/u;
 
 // Casi todos los formatos de CUIT/CUIL/RUC tienen dígitos, guiones y/o espacios

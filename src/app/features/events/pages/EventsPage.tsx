@@ -10,7 +10,7 @@ import { LoadMoreSentinel } from '../../../shared/components/LoadMoreSentinel';
 import { usePreservedScroll } from '../../../shared/hooks/usePreservedScroll';
 import { ROUTES } from '../../../shared/lib/routes';
 import { useAuthToken } from '../../auth/hooks/useAuthToken';
-import { EventCard, EventCreateView, EventDetailsView, EventsFiltersDrawer, EventsViewSwitcher } from '../components';
+import { EventCard, EventDetailsView, EventFormView, EventsFiltersDrawer, EventsViewSwitcher } from '../components';
 import { useEventDetailsRoute } from '../hooks/useEventDetailsRoute';
 import { useEventsInfinite } from '../hooks/useEventsInfinite';
 import type { EventCardResponse, EventFiltersQS, EventsViewMode } from '../types/events.types';
@@ -31,7 +31,9 @@ export default function EventsPage() {
 
   const [filters, setFilters] = useState<EventFiltersQS>(initialFilters);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [createOpen, setCreateOpen] = useState(false);
+  // Closed: null. Create: open without a slug. Edit: the slug of the user's event.
+  const [form, setForm] = useState<{ slug: string | null } | null>(null);
+  const closeForm = useCallback(() => setForm(null), []);
 
   const { slug, openEvent, closeEvent } = useEventDetailsRoute();
   const { captureScroll } = usePreservedScroll(!!slug);
@@ -44,11 +46,16 @@ export default function EventsPage() {
     [captureScroll, openEvent]
   );
 
+  const handleEditEvent = useCallback((item: EventCardResponse) => {
+    setFiltersOpen(false);
+    setForm({ slug: item.slug });
+  }, []);
+
   // Back/Forward can land on an event while another overlay is open: only one overlay at a time.
   useEffect(() => {
     if (!slug) return;
     setFiltersOpen(false);
-    setCreateOpen(false);
+    setForm(null);
   }, [slug]);
 
   const navigate = useNavigate();
@@ -58,7 +65,7 @@ export default function EventsPage() {
   const handlePublish = () => {
     setFiltersOpen(false);
     if (isAuth) {
-      setCreateOpen(true);
+      setForm({ slug: null });
       return;
     }
 
@@ -153,7 +160,12 @@ export default function EventsPage() {
                     ))}
 
                   {items.map((item) => (
-                    <EventCard key={item.id} item={item} onSelect={handleSelectEvent} />
+                    <EventCard
+                      key={item.id}
+                      item={item}
+                      onSelect={viewMode === 'mine' ? handleEditEvent : handleSelectEvent}
+                      onEdit={viewMode === 'mine' ? handleEditEvent : undefined}
+                    />
                   ))}
                 </article>
 
@@ -186,7 +198,7 @@ export default function EventsPage() {
 
         <EventDetailsView open={!!slug} onClose={closeEvent} slug={slug} />
 
-        <EventCreateView open={createOpen} onClose={() => setCreateOpen(false)} />
+        <EventFormView open={!!form} onClose={closeForm} slug={form?.slug} />
       </div>
     </section>
   );

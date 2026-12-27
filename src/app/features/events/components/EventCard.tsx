@@ -7,9 +7,11 @@ import type { EventCardResponse } from '../types/events.types';
 type Props = {
   item: EventCardResponse;
   onSelect: (item: EventCardResponse) => void;
+  // Only the owner's events (My events) can be edited.
+  onEdit?: (item: EventCardResponse) => void;
 };
 
-export default function EventCard({ item, onSelect }: Props) {
+export default function EventCard({ item, onSelect, onEdit }: Props) {
   const { t } = useTranslation();
   const { name, eventType, startDate, endDate, datesInfo, location, imageUrl } = item;
 
@@ -40,10 +42,28 @@ export default function EventCard({ item, onSelect }: Props) {
             height={332}
             className="h-full w-full object-cover"
           />
-          <TagChip label={t(eventType.stringCode)} className="absolute top-3 right-3" />
+          {onEdit ? (
+            <button
+              type="button"
+              aria-label={t('general.edit')}
+              className="absolute top-3 right-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg bg-(--color-secondary-white)"
+              onClick={(event) => {
+                event.stopPropagation();
+                onEdit(item);
+              }}
+              onKeyDown={(event) => event.stopPropagation()}
+            >
+              <Icon name="edit" variant="default" />
+            </button>
+          ) : (
+            <TagChip label={t(eventType.stringCode)} className="absolute top-3 right-3" />
+          )}
         </div>
 
-        <h2 className="mt-2 text-lg font-semibold break-words">{name}</h2>
+        <div className="mt-2 flex items-start justify-between gap-2">
+          <h2 className="min-w-0 text-lg font-semibold break-words">{name}</h2>
+          {onEdit && <TagChip label={t(eventType.stringCode)} className="shrink-0" />}
+        </div>
 
         <Separator className="opacity-20 my-2" />
 

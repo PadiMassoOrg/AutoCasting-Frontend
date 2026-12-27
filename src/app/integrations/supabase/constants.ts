@@ -6,6 +6,7 @@ export const SUPABASE_PROD = {
   EMPLOYER_BUCKET: 'employer',
   CASTING_BUCKET: 'castings',
   ROLE_REFERENCE_PHOTO: 'role-reference-photos',
+  EVENTS_BUCKET: 'events',
 };
 
 export const SUPABASE_DEV = {
@@ -16,6 +17,7 @@ export const SUPABASE_DEV = {
   EMPLOYER_BUCKET: 'employer',
   CASTING_BUCKET: 'castings',
   ROLE_REFERENCE_PHOTO: 'role-reference-photos',
+  EVENTS_BUCKET: 'events',
 };
 
 export const SUPABASE = import.meta.env.PROD ? SUPABASE_PROD : SUPABASE_DEV;

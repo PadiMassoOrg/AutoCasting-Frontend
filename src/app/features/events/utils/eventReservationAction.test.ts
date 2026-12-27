@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eventReservationAction, whatsappUrl } from './eventReservationAction';
+import { eventReservationAction, hasReservationContact, whatsappUrl } from './eventReservationAction';
 
 const FREE = { id: 'ea-free', stringCode: 'sitemetadata.entry_access.free' };
 const FREE_WITH_RESERVATION = { id: 'ea-reservation', stringCode: 'sitemetadata.entry_access.free_with_reservation' };
@@ -67,5 +67,16 @@ describe('eventReservationAction', () => {
     expect(
       eventReservationAction({ entryAccess: ONLINE, ticketUrl: 'not a url', reservationPhone: null })?.href
     ).toBeNull();
+  });
+});
+
+describe('hasReservationContact', () => {
+  it('is true only for free with reservation and online', () => {
+    expect(hasReservationContact(FREE_WITH_RESERVATION.stringCode)).toBe(true);
+    expect(hasReservationContact(ONLINE.stringCode)).toBe(true);
+    expect(hasReservationContact(FREE.stringCode)).toBe(false);
+    expect(hasReservationContact(PAY_AT_DOOR.stringCode)).toBe(false);
+    expect(hasReservationContact(null)).toBe(false);
+    expect(hasReservationContact('toString')).toBe(false);
   });
 });

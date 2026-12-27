@@ -1,7 +1,13 @@
 import api from '../../../shared/lib/axios';
 import { API_ROUTES } from '../../../shared/lib/routes';
 import type { SliceResponse } from '../../../shared/types/sliceResponse.types';
-import type { EventCardResponse, EventDetailsResponse, EventFiltersQS, EventsViewMode } from '../types/events.types';
+import type {
+  EventCardResponse,
+  EventDetailsResponse,
+  EventFiltersQS,
+  EventsViewMode,
+  EventUpsertRequest,
+} from '../types/events.types';
 import { normalizeEventFilters } from '../utils/eventsFilterKey';
 
 export const EVENTS_CATALOG_CACHE_KEY = ['cache-events-catalog', 'v1'] as const;
@@ -32,6 +38,16 @@ export const getEvents = async (
 
 export const getEventBySlug = async (slug: string): Promise<EventDetailsResponse> => {
   const response = await api.get(`${API_ROUTES.EVENTS}/${encodeURIComponent(slug)}`);
+  return response.data;
+};
+
+export const createEvent = async (request: EventUpsertRequest): Promise<EventDetailsResponse> => {
+  const response = await api.post(API_ROUTES.EVENTS, request);
+  return response.data;
+};
+
+export const updateEvent = async (id: string, request: EventUpsertRequest): Promise<EventDetailsResponse> => {
+  const response = await api.put(`${API_ROUTES.EVENTS}/${encodeURIComponent(id)}`, request);
   return response.data;
 };
 

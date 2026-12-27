@@ -10,6 +10,7 @@ import { getBackendErrorMessage } from '../../../../shared/utils/backendErrorHan
 import { useTalentProfile } from '../../../talent/talent-profile-edit/hooks/useTalentProfile';
 import { fileSchema } from '../../../talent/talent-profile-edit/schemas/mediaSchema';
 import { toThumbnailUrl } from '../../../../shared/lib/thumbnail';
+import { fileToDataUrl } from '../../../../shared/utils/fileUtils';
 
 type Props = WizardStepProps & {
   onBackToModeSelector?: () => void;
@@ -197,14 +198,6 @@ function TalentMediaStep({ goNext, goBack, stepIndex = 1, totalSteps = 3, progre
 }
 
 export default TalentMediaStep;
-
-const fileToDataUrl = (file: File) =>
-  new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
 
 const withBust = (url: string | null | undefined, bust?: number): string | undefined => {
   if (!url) return undefined;

@@ -158,7 +158,11 @@
     "invalid": "Valor inválido.",
     "email_invalid": "Email inválido.",
     "url_invalid": "Solo aceptamos enlaces de plataformas verificadas.",
+    "link_invalid": "Ingresá un link válido, por ejemplo https://tusitio.com.",
+    "phone_invalid": "Ingresá un teléfono válido: solo números, espacios y + ( ) -.",
     "application_deadline_past": "La fecha límite no puede ser anterior a hoy.",
+    "event_end_date_past": "La fecha de fin no puede ser anterior a hoy.",
+    "event_date_range_invalid": "La fecha de fin no puede ser anterior a la fecha de inicio.",
     "birth_date_future": "La fecha de nacimiento no puede ser futura.",
     "video_host_invalid": "Solo se permiten URLs de YouTube o Vimeo.",
     "required": "Campo obligatorio.",
@@ -336,6 +340,12 @@
       },
       "skill": {
         "invalid_ids": "No se encontró la habilidad seleccionada."
+      },
+      "event_type": {
+        "not_found": "No se encontró el tipo de evento."
+      },
+      "entry_access": {
+        "not_found": "No se encontró el tipo de acceso al evento."
       }
     },
     "social_media_option": {
@@ -359,7 +369,13 @@
       "hash_generation_failed": "No se pudo generar la firma del documento legal."
     },
     "events": {
-      "not_found": "No se encuentra el evento."
+      "not_found": "No se encuentra el evento.",
+      "image_url": {
+        "invalid": "La foto del evento no es válida. Volvé a subirla."
+      },
+      "reservation_contact": {
+        "invalid": "Indicá un link o un teléfono de reserva, no ambos."
+      }
     }
   },
   "buttons": {
@@ -1104,9 +1120,29 @@
         "mine": "Mis Eventos"
       }
     },
-    "create": {
-      "title": "Publicar Evento",
-      "coming_soon": "Próximamente vas a poder publicar tu evento desde acá."
+    "form": {
+      "create_title": "Nuevo Evento",
+      "edit_title": "Editar Evento",
+      "name": "Nombre del evento",
+      "name_placeholder": "Escribir nombre del evento",
+      "event_type": "Tipo de evento",
+      "photo": "Foto (opcional)",
+      "entry_access": "Acceso al evento",
+      "reservation_channel": "Medio de compra y/o reserva",
+      "channel_web": "Página web",
+      "channel_phone": "Teléfono / WhatsApp",
+      "ticket_url": "Link de compra y/o reserva",
+      "ticket_url_placeholder": "Pegar link",
+      "reservation_phone": "Teléfono / WhatsApp",
+      "reservation_phone_placeholder": "Ej. +54 11 5555 0101",
+      "dates": "Fechas",
+      "dates_info": "Detalles de fechas y horarios (opcional)",
+      "dates_info_placeholder": "Ej. Lunes y martes 20:30hs",
+      "location": "Ubicación",
+      "location_placeholder": "Ej. Teatro San Martín, CABA",
+      "description": "Descripción del evento (opcional)",
+      "created": "Tu evento ya está publicado.",
+      "updated": "Guardamos los cambios de tu evento."
     },
     "filter": {
       "dates": "Fechas",

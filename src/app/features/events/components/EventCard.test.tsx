@@ -40,6 +40,23 @@ const item = (overrides: Partial<EventCardResponse> = {}): EventCardResponse => 
 });
 
 describe('EventCard', () => {
+  it('has no edit button outside My events', () => {
+    const { container } = render(<EventCard item={item()} onSelect={vi.fn()} />);
+
+    expect(container.querySelector('button[aria-label="general.edit"]')).toBeNull();
+  });
+
+  it('edits the event without opening its details', () => {
+    const onSelect = vi.fn();
+    const onEdit = vi.fn();
+    const { container } = render(<EventCard item={item()} onSelect={onSelect} onEdit={onEdit} />);
+
+    fireEvent.click(container.querySelector('button[aria-label="general.edit"]') as HTMLButtonElement);
+
+    expect(onEdit).toHaveBeenCalledWith(expect.objectContaining({ id: 'event-1' }));
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
   it('shows name and dates info', () => {
     const { container } = render(<EventCard item={item()} onSelect={vi.fn()} />);
 

@@ -14,7 +14,8 @@ type ImageUploadKind =
   | 'talent-thumbnail'
   | 'employer-logo'
   | 'employer-logo-thumbnail'
-  | 'casting-role-photo';
+  | 'casting-role-photo'
+  | 'event-photo';
 
 const PRESETS: Record<ImageUploadKind, Preset> = {
   'talent-photo': {
@@ -53,6 +54,14 @@ const PRESETS: Record<ImageUploadKind, Preset> = {
     initialQuality: 0.84,
     minQuality: 0.62,
     qualityStep: 0.06,
+  },
+  // One file serves cards and details (no thumbnail), sized like the type placeholders.
+  'event-photo': {
+    maxSide: 1540,
+    targetBytes: 200 * KB,
+    initialQuality: 0.82,
+    minQuality: 0.6,
+    qualityStep: 0.05,
   },
 };
 

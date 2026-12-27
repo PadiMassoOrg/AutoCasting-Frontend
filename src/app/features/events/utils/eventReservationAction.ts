@@ -13,6 +13,11 @@ const LABEL_KEYS: Record<string, string> = {
   [ENTRY_ACCESS_FREE_WITH_RESERVATION]: 'events.details.reserve',
 };
 
+// Entry access types that need a reservation contact (web link or phone).
+export function hasReservationContact(entryAccessCode?: string | null): boolean {
+  return !!entryAccessCode && Object.prototype.hasOwnProperty.call(LABEL_KEYS, entryAccessCode);
+}
+
 export function whatsappUrl(phone?: string | null): string | null {
   const digits = phone?.replace(/\D/g, '') ?? '';
   return digits ? `https://wa.me/${digits}` : null;
@@ -22,8 +27,8 @@ export function whatsappUrl(phone?: string | null): string | null {
 export function eventReservationAction(
   event: Pick<EventDetailsResponse, 'entryAccess' | 'ticketUrl' | 'reservationPhone'>
 ): EventReservationAction | null {
+  if (!hasReservationContact(event.entryAccess.stringCode)) return null;
   const labelKey = LABEL_KEYS[event.entryAccess.stringCode];
-  if (!labelKey) return null;
 
   if (event.reservationPhone) {
     return { labelKey, href: whatsappUrl(event.reservationPhone), icon: 'whatsapp' };
