@@ -93,7 +93,8 @@
       "view_profile": "Ver Perfil",
       "settings": "Herramientas",
       "filters": "Filtros",
-      "logout": "Salir"
+      "logout": "Salir",
+      "events": "Eventos"
     },
     "placeholder": {
       "stage_name": "Escribe tu nombre completo aquí...",
@@ -157,7 +158,11 @@
     "invalid": "Valor inválido.",
     "email_invalid": "Email inválido.",
     "url_invalid": "Solo aceptamos enlaces de plataformas verificadas.",
+    "link_invalid": "Ingresá un link válido, por ejemplo https://tusitio.com.",
+    "phone_invalid": "Ingresá un teléfono válido: solo números, espacios y + ( ) -.",
     "application_deadline_past": "La fecha límite no puede ser anterior a hoy.",
+    "event_end_date_past": "La fecha de fin no puede ser anterior a hoy.",
+    "event_date_range_invalid": "La fecha de fin no puede ser anterior a la fecha de inicio.",
     "birth_date_future": "La fecha de nacimiento no puede ser futura.",
     "video_host_invalid": "Solo se permiten URLs de YouTube o Vimeo.",
     "required": "Campo obligatorio.",
@@ -335,6 +340,12 @@
       },
       "skill": {
         "invalid_ids": "No se encontró la habilidad seleccionada."
+      },
+      "event_type": {
+        "not_found": "No se encontró el tipo de evento."
+      },
+      "entry_access": {
+        "not_found": "No se encontró el tipo de acceso al evento."
       }
     },
     "social_media_option": {
@@ -356,6 +367,15 @@
         "explicit_required": "Debes confirmar explícitamente tu aceptación de Términos y Política de Privacidad."
       },
       "hash_generation_failed": "No se pudo generar la firma del documento legal."
+    },
+    "events": {
+      "not_found": "No se encuentra el evento.",
+      "image_url": {
+        "invalid": "La foto del evento no es válida. Volvé a subirla."
+      },
+      "reservation_contact": {
+        "invalid": "Indicá un link o un teléfono de reserva, no ambos."
+      }
     }
   },
   "buttons": {
@@ -388,7 +408,8 @@
     "privacy": "Políticas de Privacidad",
     "terms": "Términos y condiciones",
     "linkedIn": "LinkedIn",
-    "instagram": "Instagram"
+    "instagram": "Instagram",
+    "events": "Eventos"
   },
   "role": {
     "talent": "Talent",
@@ -618,6 +639,25 @@
       "preselected": "Preseleccionado",
       "selected": "Seleccionado",
       "not_proceeding": "No Seleccionado"
+    },
+    "entry_access": {
+      "free": "Gratis",
+      "free_with_reservation": "Gratis con reserva",
+      "pay_at_door": "Pago en puerta",
+      "online": "Pago online"
+    },
+    "event_type": {
+      "theatre": "Teatro",
+      "music": "Música",
+      "comedy": "Comedia",
+      "dance": "Danza",
+      "film": "Cine y audiovisual",
+      "musical": "Teatro musical",
+      "art": "Arte y exposiciones",
+      "workshop": "Talleres y formación",
+      "cultural": "Eventos culturales",
+      "circus": "Circo y performance",
+      "other": "Otros"
     }
   },
   "error_page": {
@@ -1067,6 +1107,61 @@
     "filter": {
       "role_type": "Tipo de Rol"
     }
+  },
+  "events": {
+    "page": {
+      "title": "Eventos",
+      "publish": "Publicar Evento",
+      "publish_auth_required": "Iniciá sesión o creá tu cuenta para publicar tu evento. Cualquier usuario puede hacerlo, sin importar su perfil.",
+      "mine_empty": "Todavía no publicaste eventos.",
+      "view": {
+        "label": "Vista de eventos",
+        "catalog": "Cartelera",
+        "mine": "Mis Eventos"
+      }
+    },
+    "form": {
+      "create_title": "Nuevo Evento",
+      "edit_title": "Editar Evento",
+      "name": "Nombre del evento",
+      "name_placeholder": "Escribir nombre del evento",
+      "event_type": "Tipo de evento",
+      "photo": "Foto (opcional)",
+      "entry_access": "Acceso al evento",
+      "reservation_channel": "Medio de compra y/o reserva",
+      "channel_web": "Página web",
+      "channel_phone": "Teléfono / WhatsApp",
+      "ticket_url": "Link de compra y/o reserva",
+      "ticket_url_placeholder": "Pegar link",
+      "reservation_phone": "Teléfono / WhatsApp",
+      "reservation_phone_placeholder": "Ej. +54 11 5555 0101",
+      "dates": "Fechas",
+      "dates_info": "Detalles de fechas y horarios (opcional)",
+      "dates_info_placeholder": "Ej. Lunes y martes 20:30hs",
+      "location": "Ubicación",
+      "location_placeholder": "Ej. Teatro San Martín, CABA",
+      "description": "Descripción del evento (opcional)",
+      "created": "Tu evento ya está publicado.",
+      "updated": "Guardamos los cambios de tu evento."
+    },
+    "delete": {
+      "title": "Borrar evento",
+      "deleted": "Tu evento fue eliminado."
+    },
+    "filter": {
+      "dates": "Fechas",
+      "type": "Tipo de evento"
+    },
+    "details": {
+      "type": "Tipo de evento",
+      "dates": "Fechas",
+      "schedule": "Días y horarios",
+      "location": "Ubicación",
+      "description": "Descripción",
+      "buy_ticket": "Comprar Entrada",
+      "reserve": "Reservar"
+    },
+    "unavailable": "Este evento ya no está disponible: puede haber sido eliminado u ocultado."
   },
   "application": {
     "cta_title": "Aplicá como Talento",

@@ -40,6 +40,7 @@ import GroupedSkills from '../../../../../talent/talent-profile-edit/components/
 import { NewSkillModal } from '../../../../../talent/talent-profile-edit/components/Form/Skills/NewSkillModal';
 import { getCastingRoleSchema } from '../../../schemas/castingRoleSchema';
 import type { CastingRoleFieldKey, CastingRoleFormData } from '../../../types/employerCastings.types';
+import { fileToDataUrl } from '../../../../../../shared/utils/fileUtils';
 
 /**
  * Uploads a pending reference-photo selection (if any) and/or deletes an old one that was
@@ -652,14 +653,6 @@ const CastingRoleForm = ({
     </article>
   );
 };
-
-const fileToDataUrl = (file: File) =>
-  new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
 
 const getRoleFormDefaultsPatch = ({
   payRateTypeId,

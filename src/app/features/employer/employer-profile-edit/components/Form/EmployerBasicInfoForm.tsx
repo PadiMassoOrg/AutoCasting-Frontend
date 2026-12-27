@@ -20,6 +20,7 @@ import { useEmployerBasicInfoAutosave, useEmployerSocialMediaAutosave } from '..
 import { getEmployerBasicInfoSchema } from '../../schemas/employerBasicInfoSchema';
 import type { EmployerProfileBasicInfo } from '../../types/employerProfile.types';
 import { toThumbnailUrl } from '../../../../../shared/lib/thumbnail';
+import { fileToDataUrl } from '../../../../../shared/utils/fileUtils';
 
 type Errors = {
   companyName?: string | null;
@@ -333,14 +334,6 @@ export default function EmployerBasicInfoForm({ data, profileId }: Props) {
     </div>
   );
 }
-
-const fileToDataUrl = (file: File) =>
-  new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
 
 const withBust = (url: string | null | undefined, bust?: number): string | undefined => {
   if (!url) return undefined;

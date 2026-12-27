@@ -10,6 +10,7 @@ import { TALENT_PROFILE_CACHE_KEY } from '../../services/talentProfileService';
 import type { Media, TalentProfileResponse } from '../../types/talentProfile.types';
 import { getBackendErrorMessage } from '../../../../../shared/utils/backendErrorHandling';
 import { toThumbnailUrl } from '../../../../../shared/lib/thumbnail';
+import { fileToDataUrl } from '../../../../../shared/utils/fileUtils';
 
 export default function MediaPhotosForm({ media, supabaseId }: { media: Media; supabaseId: string }) {
   const qc = useQueryClient();
@@ -403,14 +404,6 @@ const MediaVisibilityWarningModal = ({
     </article>
   );
 };
-
-const fileToDataUrl = (file: File) =>
-  new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
 
 const withBust = (url: string | null | undefined, bust?: number): string | undefined => {
   if (!url) return undefined;

@@ -4,6 +4,11 @@ export type SiteMetadataObject = {
   categoryStringCode?: string;
 };
 
+// Event types carry the image shown when an event has no photo of its own.
+export type EventTypeOption = SiteMetadataObject & {
+  placeholderImageUrl: string;
+};
+
 export type SiteMetadataResponse = {
   version: string;
   roles: RoleMetadataResponse[];
@@ -28,6 +33,8 @@ export type SiteMetadataResponse = {
   currencyOptions: SiteMetadataObject[];
   castingApplicationStatusOptions: SiteMetadataObject[];
   proposalTypeOptions: SiteMetadataObject[];
+  entryAccessOptions: SiteMetadataObject[];
+  eventTypeOptions: EventTypeOption[];
 };
 
 export type SiteMetadataVersion = {
